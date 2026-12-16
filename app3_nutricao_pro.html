@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#052E16">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Nutri30">
+    <title>Nutri30 - Reeducação Alimentar & Emagrecimento</title>
+    <link rel="manifest" href="manifest3_pro.json">
+    <link rel="apple-touch-icon" href="icon3-192.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F6F8F7;
+            --bg-card: #FFFFFF;
+            --border: #E5ECE8;
+            --primary: #166534;
+            --primary-light: #22C55E;
+            --primary-glow: #4ADE80;
+            --accent: #F59E0B;
+            --accent-light: #FBBF24;
+            --danger: #DC2626;
+            --text: #1A1F1C;
+            --text-secondary: #6B7B70;
+            --text-muted: #9CAF9F;
+        }
+        * { font-family: 'DM Sans', sans-serif; }
+        .font-display { font-family: 'Space Grotesk', sans-serif; }
+        body { background: var(--bg); color: var(--text); min-height: 100vh; }
+        .gradient-hero { background: linear-gradient(135deg, #ECFDF5 0%, #F0FDF4 50%, #F6F8F7 100%); }
+        .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .btn-primary { background: var(--primary); color: white; font-weight: 700; border-radius: 14px; transition: all 0.2s; }
+        .btn-primary:active { transform: scale(0.98); }
+        .btn-primary:hover { background: #15803D; }
+        .btn-secondary { background: #F0FDF4; color: var(--primary); border: 1px solid var(--primary); border-radius: 14px; font-weight: 600; }
+        .btn-secondary:active { background: #DCFCE7; }
+        .btn-ghost { color: var(--primary); font-weight: 600; }
+        .input-field { background: #FAFAFA; border: 1px solid var(--border); border-radius: 14px; color: var(--text); padding: 14px 16px; width: 100%; font-size: 16px; }
+        .input-field:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(22,101,52,0.15); }
+        .badge-primary { background: #DCFCE7; color: #166534; font-weight: 700; font-size: 11px; padding: 2px 10px; border-radius: 100px; }
+        .badge-accent { background: #FEF3C7; color: #B45309; font-weight: 700; font-size: 11px; padding: 2px 10px; border-radius: 100px; }
+        .glass-nav { background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-top: 1px solid var(--border); }
+        .tab-active { color: var(--primary); }
+        .slide-up { animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .meal-card { transition: all 0.2s; }
+        .meal-card:active { transform: scale(0.98); }
+        .progress-ring { transform: rotate(-90deg); }
+        .progress-ring-circle { transition: stroke-dashoffset 0.8s ease-out; }
+    </style>
+</head>
+<body class="bg-[var(--bg)]">
+    <div id="app" class="min-h-screen flex flex-col">
+        <!-- ONBOARDING -->
+        <div id="onboarding" class="flex-1 flex flex-col">
+            <!-- Step 1: Welcome -->
+            <div id="step-welcome" class="flex-1 flex flex-col justify-between p-6 gradient-hero slide-up">
+                <div class="pt-4">
+                    <div class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm px-4 py-2 rounded-full mb-6 shadow-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+                        <span class="text-xs font-bold text-green-700 uppercase tracking-wide">NOVA VERSÃO 2.0</span>
+                    </div>
+                    <h1 class="text-4xl font-display font-bold tracking-tight text-[#1A1F1C] mb-3">Nutri30</h1>
+                    <p class="text-lg text-slate-600 mb-2">Reeducação alimentar que funciona de verdade</p>
+                    <p class="text-sm text-slate-500">Plano personalizado, lista de compras e acompanhamento diário</p>
+                </div>
+                <div class="space-y-3 my-8">
+                    <div class="card p-4 flex items-center gap-4 shadow-md">
+                        <div class="w-12 h-12 rounded-xl bg-green-100 flex items-center justify-center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+                        <div><p class="font-bold text-slate-900">Plano Alimentar Grátis</p><p class="text-sm text-slate-500">Baseado no seu objetivo e restrições</p></div>
+                    </div>
+                    <div class="card p-4 flex items-center gap-4 shadow-md">
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                        <div><p class="font-bold text-slate-900">Lista de Compras Inteligente</p><p class="text-sm text-slate-500">Organizada por setor do mercado</p></div>
+                    </div>
+                    <div class="card p-4 flex items-center gap-4 shadow-md">
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+                        <div><p class="font-bold text-slate-900">Controle de Água & Macros</p><p class="text-sm text-slate-500">Acompanhamento visual diário</p></div>
+                    </div>
+                </div>
+                <div>
+                    <button onclick="nextStep('welcome')" class="btn-primary w-full py-4 text-lg font-display">COMEÇAR MINHA AVALIAÇÃO</button>
+                    <p class="text-center text-xs text-slate-400 mt-3">100% gratuito · Sem cartão · Dados só no seu celular</p>
+                </div>
+            </div>
+
+            <!-- Step 2: Goal & Restrictions -->
+            <div id="step-goal" class="flex-1 flex flex-col p-6 hidden">
+                <p class="text-xs font-bold text-green-600 uppercase tracking-widest text-center mb-2">PASSO 1 DE 3</p>
+                <h2 class="text-2xl font-display font-bold text-center mb-2">Qual seu objetivo?</h2>
+                <p class="text-slate-500 text-center text-sm mb-6">Vou montar seu plano alimentar baseado nisso</p>
+                <div class="space-y-3 mb-8" id="goals-list"></div>
+                <div class="border-t border-slate-200 pt-6 mb-4">
+                    <h3 class="text-sm font-bold text-slate-600 mb-3">Restrições / Preferências (opcional)</h3>
+                    <div class="flex flex-wrap gap-2" id="restrictions-list"></div>
+                </div>
+                <div class="flex gap-3 mt-auto">
+                    <button onclick="prevStep('goal')" class="btn-secondary flex-1 py-3">Voltar</button>
+                    <button onclick="saveGoal()" id="btn-goal-next" class="btn-primary flex-1 py-3 font-display" disabled>Continuar</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Measurements -->
+            <div id="step-body" class="flex-1 flex flex-col p-6 hidden">
+                <p class="text-xs font-bold text-green-600 uppercase tracking-widest text-center mb-2">PASSO 2 DE 3</p>
+                <h2 class="text-2xl font-display font-bold text-center mb-2">Suas medidas</h2>
+                <p class="text-slate-500 text-center text-sm mb-6">Para calcular suas calorias e macros ideais</p>
+                <div class="space-y-4 max-w-md mx-auto w-full">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-xs font-bold uppercase text-slate-400 mb-1 block">Peso (kg)</label>
+                            <input type="number" id="nutri-weight" class="input-field text-xl font-bold text-center" placeholder="72" step="0.1">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold uppercase text-slate-400 mb-1 block">Altura (cm)</label>
+                            <input type="number" id="nutri-height" class="input-field text-xl font-bold text-center" placeholder="170">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-xs font-bold uppercase text-slate-400 mb-1 block">Idade</label>
+                            <input type="number" id="nutri-age" class="input-field text-xl font-bold text-center" placeholder="28">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold uppercase text-slate-400 mb-1 block">Sexo</label>
+                            <select id="nutri-sex" class="input-field">
+                                <option value="M">Masculino</option>
+                                <option value="F">Feminino</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold uppercase text-slate-400 mb-1 block">Nível de Atividade</label>
+                        <select id="nutri-activity" class="input-field">
+                            <option value="1.2">Sedentário (trabalho sentado, sem exercício)</option>
+                            <option value="1.375" selected>Leve (caminhada leve 1-3x/semana)</option>
+                            <option value="1.55">Moderado (treino 3-5x/semana)</option>
+                            <option value="1.725">Ativo (treino intenso 6-7x/semana)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex gap-3 mt-auto pt-6">
+                    <button onclick="prevStep('body')" class="btn-secondary flex-1 py-3">Voltar</button>
+                    <button onclick="saveBody()" class="btn-primary flex-1 py-3 font-display">CALCULAR MINHAS MACROS</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Results -->
+            <div id="step-results" class="flex-1 flex flex-col p-6 hidden">
+                <p class="text-xs font-bold text-green-600 uppercase tracking-widest text-center mb-2">SEU PLANO PERSONALIZADO</p>
+                <h2 class="text-2xl font-display font-bold text-center mb-6">Macros Diárias Calculadas</h2>
+                <div class="card p-5 shadow-md border-green-200 mb-6 space-y-4">
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                        <span class="text-slate-500">Calorias de Manutenção</span>
+                        <span class="text-xl font-bold text-slate-900" id="res-tdee">2.100 kcal</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                        <span class="text-slate-500">Seu Déficit/Superávit</span>
+                        <span class="text-xl font-bold text-green-600" id="res-target">1.800 kcal</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 pt-2">
+                        <div class="bg-green-50 rounded-xl p-3 text-center border border-green-100">
+                            <p class="text-[10px] font-bold text-green-700 uppercase tracking-wide">Proteína</p>
+                            <p class="text-2xl font-display font-bold text-green-800" id="res-prot">135g</p>
+                            <p class="text-xs text-green-600">30%</p>
+                        </div>
+                        <div class="bg-amber-50 rounded-xl p-3 text-center border border-amber-100">
+                            <p class="text-[10px] font-bold text-amber-700 uppercase tracking-wide">Carboidratos</p>
+                            <p class="text-2xl font-display font-bold text-amber-800" id="res-carb">180g</p>
+                            <p class="text-xs text-amber-600">40%</p>
+                        </div>
+                        <div class="bg-red-50 rounded-xl p-3 text-center border border-red-100">
+                            <p class="text-[10px] font-bold text-red-700 uppercase tracking-wide">Gorduras</p>
+                            <p class="text-2xl font-display font-bold text-red-800" id="res-fat">60g</p>
+                            <p class="text-xs text-red-600">30%</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card p-4 mb-6">
+                    <h3 class="font-bold mb-2 flex items-center gap-2 text-green-700"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Prévia do seu Dia 1</span></h3>
+                    <div class="space-y-2 text-sm" id="preview-meals"></div>
+                </div>
+                <div>
+                    <label class="text-xs font-bold uppercase text-slate-400 mb-1 block text-center">Seu Nome</label>
+                    <input type="text" id="nutri-name" class="input-field text-center text-lg mb-6" placeholder="Ex: Maria Silva" maxlength="25">
+                </div>
+                <div class="flex gap-3">
+                    <button onclick="finishOnboarding()" class="btn-primary w-full py-4 text-lg font-display">VER MEU PLANO COMPLETO</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN APP -->
+        <div id="mainApp" class="flex-1 flex flex-col hidden">
+            <!-- Header -->
+            <header class="p-4 flex items-center justify-between border-b border-slate-200 bg-white/95 sticky top-0 z-40 backdrop-blur-md">
+                <div>
+                    <h1 class="font-display font-bold text-slate-900" id="header-title">Nutri30</h1>
+                    <p class="text-xs text-slate-400 font-medium" id="header-subtitle">Dia 1 • 1.800 kcal</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-green-50 border border-green-100">
+                        <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                        <span class="text-xs font-bold text-green-700">GRÁTIS</span>
+                    </div>
+                    <button onclick="openPremium()" class="px-3 py-1.5 rounded-full bg-amber-50 border border-amber-100 text-amber-700 text-xs font-bold">PRO</button>
+                    <button onclick="openSettings()" class="btn-secondary p-2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 21.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="flex-1 overflow-y-auto p-4 pb-24 space-y-6">
+                <!-- Macro Rings -->
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="card p-4 relative" id="macro-protein">
+                        <svg class="w-24 h-24 mx-auto progress-ring" viewBox="0 0 80 80">
+                            <circle cx="40" cy="40" r="34" stroke="#E5ECE8" stroke-width="7" fill="none"/>
+                            <circle class="progress-ring-circle" cx="40" cy="40" r="34" stroke="#22C55E" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" id="ring-protein"/>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span class="text-2xl font-display font-bold text-slate-900" id="val-protein">0g</span>
+                            <span class="text-[10px] font-bold text-green-600 uppercase tracking-wide">Proteína</span>
+                        </div>
+                    </div>
+                    <div class="card p-4 relative" id="macro-carb">
+                        <svg class="w-24 h-24 mx-auto progress-ring" viewBox="0 0 80 80">
+                            <circle cx="40" cy="40" r="34" stroke="#E5ECE8" stroke-width="7" fill="none"/>
+                            <circle class="progress-ring-circle" cx="40" cy="40" r="34" stroke="#F59E0B" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" id="ring-carb"/>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span class="text-2xl font-display font-bold text-slate-900" id="val-carb">0g</span>
+                            <span class="text-[10px] font-bold text-amber-600 uppercase tracking-wide">Carboidratos</span>
+                        </div>
+                    </div>
+                    <div class="card p-4 relative" id="macro-fat">
+                        <svg class="w-24 h-24 mx-auto progress-ring" viewBox="0 0 80 80">
+                            <circle cx="40" cy="40" r="34" stroke="#E5ECE8" stroke-width="7" fill="none"/>
+                            <circle class="progress-ring-circle" cx="40" cy="40" r="34" stroke="#EF4444" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" id="ring-fat"/>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span class="text-2xl font-display font-bold text-slate-900" id="val-fat">0g</span>
+                            <span class="text-[10px] font-bold text-red-600 uppercase tracking-wide">Gorduras</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Water Tracker -->
+                <div class="card p-4 bg-green-50 border-green-100">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-green-100 flex items-center justify-center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.5"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>
+                            <div><p class="font-bold text-slate-900">Meta de Água</p><p class="text-xs text-slate-500" id="water-text">0 ml de 2.500 ml</p></div>
+                        </div>
+                        <button onclick="addWater(250)" class="btn-secondary px-4 py-2 text-sm font-bold">+250ml</button>
+                    </div>
+                    <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden"><div class="bg-green-500 h-full transition-all duration-500" id="water-bar" style="width: 0%"></div></div>
+                </div>
+
+                <!-- Today's Meals -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-display font-bold text-slate-900">Refeições de Hoje</h3>
+                        <button onclick="openShoppingList()" class="btn-secondary px-3 py-1.5 text-sm font-bold">🛒 Lista de Compras</button>
+                    </div>
+                    <div class="space-y-3" id="meals-list"></div>
+                </div>
+
+                <!-- PRO BANNER -->
+                <div class="card p-5 bg-gradient-to-r from-amber-50 to-orange-50 border-amber-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-amber-100/50 rounded-full blur-3xl -translate-x-1/2 translate-y-1/2"></div>
+                    <div class="flex items-start gap-4 relative">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500 flex items-center justify-center text-white font-black text-xl">⭐</div>
+                        <div class="flex-1">
+                            <span class="badge-accent mb-1 inline-block">DESBLOQUEIE NUTRI30 PRO</span>
+                            <h3 class="font-display font-bold text-slate-900 mb-1">Quer seu cardápio de 30 dias completo?</h3>
+                            <p class="text-sm text-slate-600 mb-4">IA personalizada, receitas com modo de preparo, lista de compras automática, tracking de macros por refeição.</p>
+                            <button onclick="openPremium()" class="px-6 py-3 rounded-xl bg-amber-500 text-white font-bold text-sm">TESTAR PRO R$ 9,90/MÊS</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Navigation -->
+            <nav class="glass-nav fixed bottom-0 left-0 right-0 z-50">
+                <div class="flex items-center justify-around h-16">
+                    <button onclick="switchTab('today')" class="flex flex-col items-center gap-1 tab-active" data-tab="today"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="text-[10px] font-bold">Hoje</span></button>
+                    <button onclick="switchTab('week')" class="flex flex-col items-center gap-1 text-slate-400" data-tab="week"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="text-[10px] font-bold">Semana</span></button>
+                    <button onclick="switchTab('shopping')" class="flex flex-col items-center gap-1 text-slate-400" data-tab="shopping"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="text-[10px] font-bold">Compras</span></button>
+                    <button onclick="switchTab('profile')" class="flex flex-col items-center gap-1 text-slate-400" data-tab="profile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="text-[10px] font-bold">Perfil</span></button>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- MEAL DETAIL MODAL -->
+    <div id="modal-meal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-end justify-center z-50 p-4">
+        <div class="bg-white rounded-t-3xl w-full max-w-md p-6 space-y-4 animate-slideUp">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-slate-900" id="meal-title">Café da Manhã</h3>
+                <button onclick="closeModal('modal-meal')" class="text-slate-400 font-bold text-xl">✕</button>
+            </div>
+            <div class="space-y-2" id="meal-items"></div>
+            <div class="pt-4 border-t border-slate-100">
+                <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="bg-green-50 rounded-xl p-2"><p class="text-xs text-green-700">Proteína</p><p class="font-bold text-green-800" id="meal-prot">0g</p></div>
+                    <div class="bg-amber-50 rounded-xl p-2"><p class="text-xs text-amber-700">Carbos</p><p class="font-bold text-amber-800" id="meal-carb">0g</p></div>
+                    <div class="bg-red-50 rounded-xl p-2"><p class="text-xs text-red-700">Gordura</p><p class="font-bold text-red-800" id="meal-fat">0g</p></div>
+                </div>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="markMealDone()" class="btn-primary flex-1 py-3 font-display">✓ Marcar como Feita</button>
+                <button onclick="swapMeal()" class="btn-secondary flex-1 py-3 font-display">🔄 Trocar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PREMIUM MODAL -->
+    <div id="modal-premium" class="hidden fixed inset-0 bg-black/60 backdrop-blur-md flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-3xl w-full max-w-md border border-amber-200 overflow-hidden animate-slideUp">
+            <div class="p-6 bg-gradient-to-b from-amber-50 to-white text-center relative">
+                <button onclick="closeModal('modal-premium')" class="absolute top-4 right-4 text-slate-400 font-bold">✕</button>
+                <div class="w-16 h-16 rounded-2xl bg-amber-500 flex items-center justify-center mx-auto mb-3"><span class="text-3xl">⭐</span></div>
+                <h2 class="font-display font-bold text-slate-900 text-2xl">NUTRI30 PRO</h2>
+                <p class="text-sm text-slate-500 mt-1">Reeducação alimentar completa com IA</p>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="space-y-3 text-sm">
+                    <div class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-600 font-bold text-xs">✓</span><span>Cardápio completo de 30 dias (não repetitivo)</span></div>
+                    <div class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-600 font-bold text-xs">✓</span><span>Receitas com modo de preparo passo a passo</span></div>
+                    <div class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-600 font-bold text-xs">✓</span><span>Lista de compras semanal automática por setor</span></div>
+                    <div class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-600 font-bold text-xs">✓</span><span>Tracking de macros por refeição + calorias</span></div>
+                    <div class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-600 font-bold text-xs">✓</span><span>IA Nutricionista: ajusta macros conforme evolução</span></div>
+                    <div class="flex items-center gap-3"><span class="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center text-green-600 font-bold text-xs">✓</span><span>Substituições inteligentes (alergias, preferências)</span></div>
+                </div>
+                <div class="bg-amber-50 p-4 rounded-2xl text-center border border-amber-100">
+                    <span class="text-xs text-amber-700 block">PLANO MENSAL • CANCELE QUANDO QUISER</span>
+                    <span class="text-3xl font-display font-bold text-amber-700">R$ 9,90 <span class="text-sm font-normal text-amber-500">/ mês</span></span>
+                    <span class="text-[10px] text-green-600 block mt-1">7 dias grátis • Sem fidelidade</span>
+                </div>
+                <a id="premium-checkout-btn" href="https://wa.me/5531997404839?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20Nutri30%20PRO%20por%20R%24%209%2C90%2Fm%C3%AAs.%20Qual%20a%20chave%20PIX%3F%0A" target="_blank" class="px-6 py-4 rounded-xl bg-amber-500 text-white font-bold text-sm block text-center">ASSINAR AGORA (PIX)</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div id="modal-settings" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-end justify-center z-50 p-4">
+        <div class="bg-white rounded-t-3xl w-full max-w-md p-6 space-y-4 border-t border-slate-100 animate-slideUp">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3"><h3 class="font-display font-bold text-slate-900">Configurações</h3><button onclick="closeModal('modal-settings')" class="text-slate-400 font-bold text-xl">✕</button></div>
+            <button onclick="resetData()" class="btn-secondary w-full py-3 text-red-600 font-bold">Refazer Avaliação</button>
+            <button onclick="closeModal('modal-settings')" class="btn-secondary w-full py-3">Fechar</button>
+        </div>
+    </div>
+
+    <!-- SHOPPING LIST MODAL -->
+    <div id="modal-shopping" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-end justify-center z-50 p-4">
+        <div class="bg-white rounded-t-3xl w-full max-w-md p-6 space-y-4 animate-slideUp max-h-[80vh] flex flex-col">
+            <div class="flex items-center justify-between sticky top-0 bg-white border-b border-slate-100 pb-3">
+                <h3 class="font-display font-bold text-slate-900">🛒 Lista de Compras - Semana 1</h3>
+                <button onclick="closeModal('modal-shopping')" class="text-slate-400 font-bold text-xl">✕</button>
+            </div>
+            <div class="flex-1 overflow-y-auto space-y-4" id="shopping-list"></div>
+            <div class="sticky bottom-0 bg-white border-t border-slate-100 pt-3">
+                <button onclick="shareShoppingList()" class="btn-primary w-full py-3 font-display">Compartilhar Lista</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 bg-slate-900 text-white rounded-full px-6 py-3 font-semibold text-sm z-50 shadow-xl">Toast</div>
+
+    <script>
+        const state = {
+            user: null,
+            goal: null,
+            restrictions: [],
+            water: 0,
+            mealsDone: {},
+            macros: { protein: 0, carb: 0, fat: 0, calories: 0 },
+            currentMeal: null,
+            dayPlan: {}
+        };
+
+        const goals = [
+            { id: 'fat_loss', icon: '🔥', title: 'Emagrecer / Secar', desc: 'Déficit calórico, alta proteína, baixa caloria' },
+            { id: 'muscle_gain', icon: '💪', title: 'Ganhar Massa / Definir', desc: 'Superávit calórico, muita proteína, carboidratos' },
+            { id: 'maintenance', icon: '⚖️', title: 'Manter Peso / Saúde', desc: 'Calorias de manutenção, macros balanceados' },
+            { id: 'gut_health', icon: '🌱', title: 'Saúde Intestinal', desc: 'Fibras, probióticos, anti-inflamatório' }
+        ];
+
+        const restrictionsList = [
+            { id: 'gluten', label: 'Sem Glúten', icon: '🌾❌' },
+            { id: 'lactose', label: 'Sem Lactose', icon: '🥛❌' },
+            { id: 'vegetarian', label: 'Vegetariano', icon: '🥬' },
+            { id: 'vegan', label: 'Vegano', icon: '🌱' },
+            { id: 'low_carb', label: 'Low Carb', icon: '🍞❌' },
+            { id: 'diabetic', label: 'Diabético', icon: '🩸' },
+            { id: 'budget', label: 'Econômico', icon: '💰' },
+            { id: 'quick', label: 'Receitas Rápidas (<20min)', icon: '⚡' }
+        ];
+
+        const baseMeals = {
+            fat_loss: {
+                breakfast: { name: 'Café da Manhã', items: [
+                    { food: 'Ovos mexidos (2 un)', prot: 13, carb: 1, fat: 10, kcal: 155 },
+                    { food: 'Pão integral (1 fatia)', prot: 4, carb: 12, fat: 1, kcal: 75 },
+                    { food: 'Abacate (1/4 un)', prot: 1, carb: 2, fat: 7, kcal: 80 },
+                    { food: 'Café preto sem açúcar', prot: 0, carb: 0, fat: 0, kcal: 2 }
+                ]},
+                lunch: { name: 'Almoço', items: [
+                    { food: 'Frango grelhado (120g)', prot: 31, carb: 0, fat: 3, kcal: 165 },
+                    { food: 'Arroz integral (80g)', prot: 2, carb: 18, fat: 1, kcal: 90 },
+                    { food: 'Feijão preto (80g)', prot: 5, carb: 14, fat: 0, kcal: 85 },
+                    { food: 'Salada livre + azeite (10ml)', prot: 1, carb: 4, fat: 9, kcal: 95 }
+                ]},
+                snack: { name: 'Lanche', items: [
+                    { food: 'Iogurte grego natural (170g)', prot: 17, carb: 6, fat: 0, kcal: 100 },
+                    { food: 'Castanhas (15g)', prot: 3, carb: 2, fat: 9, kcal: 95 }
+                ]},
+                dinner: { name: 'Jantar', items: [
+                    { food: 'Peixe branco grelhado (120g)', prot: 26, carb: 0, fat: 2, kcal: 130 },
+                    { food: 'Batata doce assada (100g)', prot: 2, carb: 20, fat: 0, kcal: 90 },
+                    { food: 'Brócolis refogado + azeite', prot: 3, carb: 6, fat: 7, kcal: 95 }
+                ]}
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const data = localStorage.getItem('nutri30_pro_data');
+            if (data) {
+                try {
+                    const parsed = JSON.parse(data);
+                    state.user = parsed;
+                    state.goal = parsed.goal;
+                    state.restrictions = parsed.restrictions || [];
+                    state.macros = parsed.macros || {};
+                    state.water = parsed.water || 0;
+                    state.mealsDone = parsed.mealsDone || {};
+                    showMainApp();
+                } catch(e) {}
+            } else {
+                renderGoals();
+                renderRestrictions();
+            }
+        });
+
+        function nextStep(step) {
+            document.querySelectorAll('[id^="step-"]').forEach(el => el.classList.add('hidden'));
+            if (step === 'welcome') document.getElementById('step-goal').classList.remove('hidden');
+        }
+        function prevStep(step) {
+            document.querySelectorAll('[id^="step-"]').forEach(el => el.classList.add('hidden'));
+            if (step === 'goal') document.getElementById('step-welcome').classList.remove('hidden');
+            if (step === 'body') document.getElementById('step-goal').classList.remove('hidden');
+        }
+        function renderGoals() {
+            document.getElementById('goals-list').innerHTML = goals.map(g => `
+                <button onclick="selectGoal('${g.id}')" class="card p-4 flex items-center gap-4 text-left goal-opt border-2 border-transparent" id="goal-${g.id}">
+                    <span class="text-3xl">${g.icon}</span>
+                    <div class="flex-1">
+                        <p class="font-bold text-slate-900">${g.title}</p>
+                        <p class="text-xs text-slate-500">${g.desc}</p>
+                    </div>
+                </button>
+            `).join('');
+        }
+        function renderRestrictions() {
+            document.getElementById('restrictions-list').innerHTML = restrictionsList.map(r => `
+                <button onclick="toggleRestriction('${r.id}')" class="px-3 py-1.5 rounded-full border border-slate-200 text-sm font-medium text-slate-600 restriction-btn" id="restr-${r.id}">${r.icon} ${r.label}</button>
+            `).join('');
+        }
+        function selectGoal(id) {
+            state.goal = id;
+            document.querySelectorAll('.goal-opt').forEach(b => b.classList.remove('border-green-400', 'bg-green-50'));
+            document.getElementById(`goal-${id}`).classList.add('border-green-400', 'bg-green-50');
+            document.getElementById('btn-goal-next').disabled = false;
+        }
+        function toggleRestriction(id) {
+            const idx = state.restrictions.indexOf(id);
+            if (idx >= 0) state.restrictions.splice(idx, 1);
+            else state.restrictions.push(id);
+            document.getElementById(`restr-${id}`).classList.toggle('border-green-400', idx < 0);
+            document.getElementById(`restr-${id}`).classList.toggle('bg-green-50', idx < 0);
+            document.getElementById(`restr-${id}`).classList.toggle('text-green-700', idx < 0);
+        }
+        function saveGoal() {
+            document.getElementById('step-goal').classList.add('hidden');
+            document.getElementById('step-body').classList.remove('hidden');
+        }
+        function saveBody() {
+            const w = Number(document.getElementById('nutri-weight').value);
+            const h = Number(document.getElementById('nutri-height').value);
+            const a = Number(document.getElementById('nutri-age').value);
+            const sex = document.getElementById('nutri-sex').value;
+            const act = Number(document.getElementById('nutri-activity').value);
+
+            if (!w || !h || !a) return alert('Preencha peso, altura e idade!');
+
+            // Mifflin-St Jeor
+            let bmr = (10 * w) + (6.25 * h) - (5 * a) + (sex === 'M' ? 5 : -161);
+            const tdee = Math.round(bmr * act);
+
+            let targetKcal, pPct, cPct, fPct;
+            if (state.goal === 'fat_loss') { targetKcal = tdee - 400; pPct = 0.35; cPct = 0.35; fPct = 0.30; }
+            else if (state.goal === 'muscle_gain') { targetKcal = tdee + 300; pPct = 0.30; cPct = 0.45; fPct = 0.25; }
+            else if (state.goal === 'gut_health') { targetKcal = tdee - 100; pPct = 0.25; cPct = 0.45; fPct = 0.30; }
+            else { targetKcal = tdee; pPct = 0.30; cPct = 0.40; fPct = 0.30; }
+
+            const prot = Math.round((targetKcal * pPct) / 4);
+            const carb = Math.round((targetKcal * cPct) / 4);
+            const fat = Math.round((targetKcal * fPct) / 9);
+
+            state.macros = { protein: prot, carb, fat, calories: targetKcal, tdee };
+
+            document.getElementById('res-tdee').textContent = `${tdee} kcal`;
+            document.getElementById('res-target').textContent = `${targetKcal} kcal`;
+            document.getElementById('res-prot').textContent = `${prot}g`;
+            document.getElementById('res-carb').textContent = `${carb}g`;
+            document.getElementById('res-fat').textContent = `${fat}g`;
+
+            const plan = baseMeals[state.goal] || baseMeals.fat_loss;
+            document.getElementById('preview-meals').innerHTML = Object.entries(plan).map(([key, meal]) => {
+                const totalKcal = meal.items.reduce((s,i)=>s+i.kcal,0);
+                const totalP = meal.items.reduce((s,i)=>s+i.prot,0);
+                const totalC = meal.items.reduce((s,i)=>s+i.carb,0);
+                const totalF = meal.items.reduce((s,i)=>s+i.fat,0);
+                return `<div class="flex items-center justify-between p-2 bg-slate-50 rounded-xl"><div><p class="font-bold text-slate-900">${meal.name}</p><p class="text-xs text-slate-500">${meal.items.map(i=>i.food).join(' • ')}</p></div><div class="text-right"><p class="font-bold text-green-700">${totalKcal} kcal</p><p class="text-[10px] text-slate-400">P:${totalP}g C:${totalC}g G:${totalF}g</p></div></div>`;
+            }).join('');
+
+            document.getElementById('step-body').classList.add('hidden');
+            document.getElementById('step-results').classList.remove('hidden');
+        }
+        function finishOnboarding() {
+            const name = document.getElementById('nutri-name').value.trim() || 'Usuário';
+            state.user = { name, goal: state.goal, restrictions: state.restrictions, macros: state.macros };
+            localStorage.setItem('nutri30_pro_data', JSON.stringify(state.user));
+            showMainApp();
+        }
+
+        function showMainApp() {
+            document.getElementById('onboarding').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+
+            document.getElementById('header-title').textContent = `Nutri30`;
+            document.getElementById('header-subtitle').textContent = `Dia 1 • ${state.macros.calories} kcal`;
+
+            updateMacroRings();
+            updateWater();
+            renderMeals();
+            renderShoppingList();
+        }
+
+        function updateMacroRings() {
+            const m = state.macros;
+            if (!m.protein) return;
+            const totalP = Object.values(state.mealsDone).flat().reduce((s,i)=>s+(i.prot||0),0);
+            const totalC = Object.values(state.mealsDone).flat().reduce((s,i)=>s+(i.carb||0),0);
+            const totalF = Object.values(state.mealsDone).flat().reduce((s,i)=>s+(i.fat||0),0);
+
+            document.getElementById('val-protein').textContent = `${totalP}g / ${m.protein}g`;
+            document.getElementById('val-carb').textContent = `${totalC}g / ${m.carb}g`;
+            document.getElementById('val-fat').textContent = `${totalF}g / ${m.fat}g`;
+
+            const ringP = document.getElementById('ring-protein');
+            const ringC = document.getElementById('ring-carb');
+            const ringF = document.getElementById('ring-fat');
+            const circ = 213.6;
+
+            ringP.style.strokeDashoffset = circ - (Math.min(1, totalP / m.protein)) * circ;
+            ringC.style.strokeDashoffset = circ - (Math.min(1, totalC / m.carb)) * circ;
+            ringF.style.strokeDashoffset = circ - (Math.min(1, totalF / m.fat)) * circ;
+        }
+
+        function updateWater() {
+            document.getElementById('water-text').textContent = `${state.water} ml de 2.500 ml`;
+            document.getElementById('water-bar').style.width = `${Math.min(100, (state.water / 2500) * 100)}%`;
+        }
+
+        function addWater(amount) {
+            state.water = Math.min(3000, state.water + amount);
+            state.user.water = state.water;
+            saveData();
+            updateWater();
+            showToast(`+${amount}ml de água! 💧`);
+        }
+
+        function renderMeals() {
+            const plan = baseMeals[state.goal] || baseMeals.fat_loss;
+            const container = document.getElementById('meals-list');
+            container.innerHTML = Object.entries(plan).map(([key, meal]) => {
+                const done = state.mealsDone[key] && state.mealsDone[key].length > 0;
+                const totalKcal = meal.items.reduce((s,i)=>s+i.kcal,0);
+                const totalP = meal.items.reduce((s,i)=>s+i.prot,0);
+                const totalC = meal.items.reduce((s,i)=>s+i.carb,0);
+                const totalF = meal.items.reduce((s,i)=>s+i.fat,0);
+                return `
+                    <button onclick="openMeal('${key}')" class="card p-4 meal-card flex items-center gap-4 ${done ? 'bg-green-50 border-green-200' : ''}">
+                        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl ${done ? 'bg-green-100' : 'bg-slate-100'}">${done ? '✓' : getMealIcon(key)}</div>
+                        <div class="flex-1 min-w-0">
+                            <p class="font-bold text-slate-900">${meal.name}</p>
+                            <p class="text-xs text-slate-500">${meal.items.map(i=>i.food).join(' • ')}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold text-green-700">${totalKcal} kcal</p>
+                            <p class="text-[10px] text-slate-400">P:${totalP}g C:${totalC}g G:${totalF}g</p>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function getMealIcon(key) {
+            const icons = { breakfast: '☕', lunch: '🍽️', snack: '🍎', dinner: '🌙' };
+            return icons[key] || '🍽️';
+        }
+
+        function openMeal(key) {
+            const plan = baseMeals[state.goal] || baseMeals.fat_loss;
+            const meal = plan[key];
+            state.currentMeal = key;
+            document.getElementById('meal-title').textContent = meal.name;
+            document.getElementById('meal-items').innerHTML = meal.items.map(i => `
+                <div class="flex items-center justify-between p-2 bg-slate-50 rounded-xl">
+                    <span class="text-sm text-slate-700">${i.food}</span>
+                    <span class="text-xs font-bold text-slate-500">${i.kcal} kcal</span>
+                </div>
+            `).join('');
+
+            const totalP = meal.items.reduce((s,i)=>s+i.prot,0);
+            const totalC = meal.items.reduce((s,i)=>s+i.carb,0);
+            const totalF = meal.items.reduce((s,i)=>s+i.fat,0);
+            document.getElementById('meal-prot').textContent = totalP;
+            document.getElementById('meal-carb').textContent = totalC;
+            document.getElementById('meal-fat').textContent = totalF;
+
+            document.getElementById('modal-meal').classList.remove('hidden');
+        }
+
+        function markMealDone() {
+            const plan = baseMeals[state.goal] || baseMeals.fat_loss;
+            const meal = plan[state.currentMeal];
+            state.mealsDone[state.currentMeal] = meal.items;
+            saveData();
+            closeModal('modal-meal');
+            updateMacroRings();
+            renderMeals();
+            showToast(`${meal.name} registrada! ✓`);
+        }
+
+        function swapMeal() {
+            showToast('Função de troca disponível no Plano PRO');
+        }
+
+        function renderShoppingList() {
+            const plan = baseMeals[state.goal] || baseMeals.fat_loss;
+            const items = {};
+            Object.values(plan).forEach(meal => {
+                meal.items.forEach(i => {
+                    const name = i.food.split('(')[0].trim();
+                    if (!items[name]) items[name] = { name, qty: 0 };
+                    items[name].qty++;
+                });
+            });
+
+            const categories = {
+                'Proteínas': ['Ovos', 'Frango', 'Peixe', 'Iogurte', 'Carne'],
+                'Carboidratos': ['Arroz', 'Pão', 'Batata', 'Aveia', 'Tapioca', 'Mandioca'],
+                'Frutas/Legumes': ['Abacate', 'Banana', 'Maçã', 'Brócolis', 'Salada', 'Tomate', 'Cenoura'],
+                'Gorduras/Outros': ['Azeite', 'Castanhas', 'Azeite', 'Café', 'Temperos']
+            };
+
+            let html = '';
+            Object.entries(categories).forEach(([cat, keywords]) => {
+                const catItems = Object.values(items).filter(i => keywords.some(k => i.name.toLowerCase().includes(k.toLowerCase())));
+                if (catItems.length > 0) {
+                    html += `<div><p class="font-bold text-slate-900 mb-2 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-500"></span>${cat}</p><div class="space-y-1">${catItems.map(i => `<label class="flex items-center gap-2 p-2 bg-slate-50 rounded-xl"><input type="checkbox" class="w-5 h-5 accent-green-500"><span class="text-sm text-slate-700">${i.name} (${i.qty}x)</span></label>`).join('')}</div></div>`;
+                }
+            });
+            document.getElementById('shopping-list').innerHTML = html || '<p class="text-center text-slate-500 py-8">Sua lista aparecerá aqui</p>';
+        }
+
+        function openShoppingList() { document.getElementById('modal-shopping').classList.remove('hidden'); }
+        function shareShoppingList() {
+            const text = 'Lista de Compras Nutri30 - Semana 1';
+            if (navigator.share) navigator.share({ title: 'Lista de Compras', text });
+            else { navigator.clipboard.writeText(text); showToast('Copiado!'); }
+        }
+
+        function switchTab(t) {
+            document.querySelectorAll('[data-tab]').forEach(b => {
+                b.classList.toggle('tab-active', b.dataset.tab === t);
+                b.classList.toggle('text-slate-400', b.dataset.tab !== t);
+            });
+            if (t !== 'today') showToast(`Aba ${t.toUpperCase()} completa no Plano PRO`);
+        }
+
+        function openPremium() { document.getElementById('modal-premium').classList.remove('hidden'); }
+        function openSettings() { document.getElementById('modal-settings').classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+        function resetData() { localStorage.removeItem('nutri30_pro_data'); location.reload(); }
+        function saveData() { localStorage.setItem('nutri30_pro_data', JSON.stringify(state.user)); }
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 2500);
+        }
+    </script>
+</body>
+</html>
